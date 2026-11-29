@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Portafolio profesional de Santiago Misas Gutierrez, aprendiz SENA en Pruebas de Software y Scrum.">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&family=Oswald:wght@200..700&display=swap"
+    rel="stylesheet">
+
+  <title>Santiago Misas Gutierrez | Portafolio</title>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="encabezado">
+    <h1>Santiago Misas Gutierrez</h1>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+      aria-controls="menu-principal">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="Navegación_principal" id="menu-principal">
+      <ul>
+        <li><a href="#presentacion">Presentación</a></li>
+        <li><a href="#hero">Hero</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#practicas">Práctica HTML</a></li>
+        <li><a href="#ladeboard">Formulario</a></li>
+        <li><a href="#interes">Interes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="presentacion">
+      <div class="preFoto">
+        <img src="./imagenes/perfil.png" alt="Foto de Santiago Misas Gutierrez" width="180" height="180">
+      </div>
+
+      <div class="preInfo">
+        <div>
+          <p>Hola, soy <strong>Santiago Misas Gutierrez</strong>, aprendiz del
+            <strong>SENA – Centro Tecnológico de la Manufactura Avanzada (CTMA)</strong>
+            en Medellín.
+          </p>
+        </div>
+        <div>
+          <p>Me gusta el desarrollo <strong>front-end</strong>, pero también disfruto
+            probar la lógica del <strong>back-end</strong>. Mi interés está en entender
+            cómo funciona una aplicación completa, desde lo que ve el usuario hasta los
+            datos que se guardan detrás.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="habTarjetas">
+        <div class="hab1">
+          <h3>Que domino</h3>
+          <ul>
+            <li>SQL</li>
+            <li>MySQL</li>
+            <li>Python</li>
+          </ul>
+        </div>
+        <div class="hab2">
+          <h3>Que estoy aprendiendo</h3>
+          <ul>
+            <li>JavaScript</li>
+            <li>HTML</li>
+            <li>CSS</li>
+          </ul>
+        </div>
+        <div class="hab3">
+          <h3>Ruta de aprendizaje</h3>
+          <ul>
+            <li>Dominar HTML y CSS</li>
+            <li>Aprender JavaScript</li>
+            <li>Conectar el front-end con el back-end</li>
+            <li>Construir un proyecto completo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos e intereses</h2>
+      <div class="proys">
+        <article class="proy1">
+          <h3>Tienda de ropa</h3>
+          <img src="imagenes/tienda-ropa.png" alt="Captura del proyecto Tienda de ropa" width="400" height="220">
+          <p>Sitio web para una tienda de ropa con catálogo de productos. Combina el
+            diseño de la interfaz con la lógica y la base de datos que hay detrás.</p>
+        </article>
+
+        <article class="proy2">
+          <h3>Portafolio</h3>
+          <img src="imagenes/portafolio.png" alt="Captura del proyecto Portafolio" width="400" height="220">
+          <p>Esta página: mi tarjeta de presentación digital, construida con HTML5
+            semántico para que sea clara y accesible.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="practicas">
+      <h2>Práctica de etiquetas básicas</h2>
+      <div class="practs">
+        <div class="prac1">
+          <h4>Front-end</h4>
+
+          <h5>HTML</h5>
+          <h6>Etiquetas semánticas</h6>
+          <h6>Listas e imágenes</h6>
+
+          <h5>CSS</h5>
+          <h6>Colores y tipografía</h6>
+        </div>
+        <div class="prac2">
+          <h4>Back-end</h4>
+
+          <h5>Python</h5>
+          <h6>Funciones</h6>
+
+          <h5>MySQL</h5>
+          <h6>Integridad</h6>
+          <h6>Consultas SELECT</h6>
+        </div>
+      </div>
+
+      <p>Un buen documento usa <strong>un solo &lt;h1&gt;</strong> y baja de nivel
+        en orden, sin saltarse ninguno.</p>
+
+      <p>Mi referencia técnica favorita es
+        <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer">W3Schools</a>.
+      </p>
+    </section>
+
+    <section id="ladeboard">
+      <h2>Lade Board</h2>
+
+      <article class="infoIngre">
+        <form>
+          <div class="Información">
+            <label for="nombre"><span>Nombre</span>
+              <input type="text" placeholder="Ingrese su nombre" id="nombre" required></label>
+
+            <label for="email"><span>Correo</span>
+              <input type="email" placeholder="Ingrese su correo" id="email" required></label>
+
+            <label for="contraseña"><span>Contraseña</span>
+              <input type="password" placeholder="Ingrese su Contraseña" id="contraseña" required></label>
+
+            <label for="nivel">
+              <span class="selector">Nivel </span>
+              <select id="nivel" required>
+                <option value="">Nivel</option>
+                <option value="Junior">Junior</option>
+                <option value="Semi Senior">Semi Senior</option>
+                <option value="Senior">Senior</option>
+              </select></label>
+          </div>
+
+          <div class="selectForm">
+            <div class="terminos">
+              <label for="terminos-privacidad">
+                <input type="checkbox" name="terminos" value="privacidad" id="terminos-privacidad" required>
+                Términos de Privacidad
+              </label>
+              <label for="terminos-derechos">
+                <input type="checkbox" name="terminos" value="derechos" id="terminos-derechos" required>
+                Derechos de Uso
+              </label>
+              <label for="terminos-promocion">
+                <input type="checkbox" name="promocion" value="promocion" id="terminos-promocion">
+                Acepto Publicidad (opcional)
+              </label>
+            </div>
+
+            <div class="idiomas">
+              <label for="espanol">
+                <input type="radio" name="idioma" value="Español" id="espanol" required> Español
+              </label>
+              <label for="ingles">
+                <input type="radio" name="idioma" value="Inglés" id="ingles"> Inglés
+              </label>
+              <label for="mandarin">
+                <input type="radio" name="idioma" value="Mandarín" id="mandarin"> Mandarín
+              </label>
+            </div>
+          </div>
+
+          <div class="boton">
+            <button type="submit">Enviar Información</button>
+          </div>
+        </form>
+      </article>
+
+      <article">
+        <table class="tablaInfo">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Nivel</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Darlinzon</td>
+              <td>Junior</td>
+              <td>Finalizando</td>
+            </tr>
+            <tr>
+              <td>Juan Jose</td>
+              <td>Semi senior</td>
+              <td>Conocedor</td>
+            </tr>
+            <tr>
+              <td>Juan Pablo</td>
+              <td>Practicante SENA</td>
+              <td>Finalizado</td>
+            </tr>
+          </tbody>
+        </table>
+        </article>
+    </section>
+
+  </main>
+
+  <aside id="interes">
+    <ul>
+      <li><a href="https://www.sena.edu.co" target="_blank" rel="noopener noreferrer">SENA</a></li>
+      <li><a href="https://betowa.sena.edu.co/" target="_blank" rel="noopener noreferrer">Betowa</a></li>
+    </ul>
+  </aside>
+
+  <footer id="contacto">
+    <p>Contacto: <a href="mailto:santiagomisasgutierrez@gmail.com">santiagomisasgutierrez@gmail.com</a></p>
+    <p><small>&copy; 2026 Santiago Misas Gutierrez. SENA – CTMA. Todos los derechos reservados.</small></p>
+  </footer>
+</body>
+
+</html>

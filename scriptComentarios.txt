@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════════════════════════
+   1. LÓGICA DEL FORMULARIO Y LA TABLA
+   ═══════════════════════════════════════════════════════════════ */
+
+// Seleccionamos el formulario y el cuerpo de la tabla (donde se agregarán los datos)
+const formulario = document.querySelector(".infoIngre form");
+const cuerpoTabla = document.querySelector(".tablaInfo tbody");
+
+// Escuchamos el evento "submit" (cuando el usuario hace clic en Enviar)
+formulario.addEventListener("submit", function (evento) {
+  // Evita que la página se recargue o envíe los datos por la URL (comportamiento por defecto)
+  evento.preventDefault();
+
+  // Capturamos los valores de los inputs. Usamos .trim() para borrar espacios vacíos al inicio/final
+  const nombre = document.querySelector("#nombre").value.trim();
+  const email = document.querySelector("#email").value.trim();
+  const contrasena = document.querySelector("#contraseña").value;
+  const nivel = document.querySelector("#nivel").value;
+
+  // Capturamos el estado de los checkboxes (devuelve true si está marcado, false si no)
+  const privacidad = document.querySelector("#terminos-privacidad").checked;
+  const derechos = document.querySelector("#terminos-derechos").checked;
+
+  // Buscamos cuál de los 3 radio buttons de idioma está seleccionado
+  const idioma = document.querySelector('input[name="idioma"]:checked');
+
+  // --- SEGMENTO DE VALIDACIONES ---
+  // 1. Validar que los campos de texto no estén vacíos
+  if (nombre === "" || email === "" || contrasena === "" || nivel === "") {
+    alert("Completa todos los campos");
+    return; // El 'return' detiene la ejecución para que no siga al siguiente paso
+  }
+  
+  // 2. Validar que los checkboxes obligatorios estén marcados
+  if (!privacidad || !derechos) {
+    alert("Debes aceptar los Términos de Privacidad y los Derechos de Uso");
+    return;
+  }
+  
+  // 3. Validar que se haya elegido un idioma
+  if (!idioma) {
+    alert("Selecciona un idioma");
+    return;
+  }
+
+  // --- CREACIÓN DINÁMICA DE LA FILA EN LA TABLA ---
+  // Preparamos un arreglo con los datos que irán en la nueva fila
+  const datos = [nombre, nivel, "Registrado"];
+
+  // Creamos el elemento <tr> (la fila)
+  const fila = document.createElement("tr");
+
+  // Recorremos el arreglo de datos
+  datos.forEach(function (dato) {
+    const celda = document.createElement("td"); // Creamos un <td> por cada dato
+    celda.textContent = dato;                   // Usamos textContent por seguridad (evita inyección de HTML)
+    fila.appendChild(celda);                    // Metemos la celda dentro de la fila
+  });
+
+  // Finalmente, inyectamos la fila completa al final del cuerpo de la tabla
+  cuerpoTabla.appendChild(fila);
+
+  // Limpiamos todos los campos del formulario para que quede listo para un nuevo uso
+  formulario.reset();
+});
+
+
+/* ═══════════════════════════════════════════════════════════════
+   2. LÓGICA DEL MENÚ HAMBURGUESA (RESPONSIVE)
+   ═══════════════════════════════════════════════════════════════ */
+
+// Seleccionamos el botón de las 3 líneas y la lista <ul> del menú
+const botonMenu = document.querySelector(".menu-toggle");
+const listaMenu = document.querySelector("#menu-principal ul");
+
+// Escuchamos el clic en el botón hamburguesa
+botonMenu.addEventListener("click", function () {
+  // .toggle() agrega la clase si no existe, y la quita si ya existe. 
+  // Devuelve true si la agregó, o false si la quitó.
+  const abierto = listaMenu.classList.toggle("abierto");
+  botonMenu.classList.toggle("activo"); // Anima las líneas del botón para formar una "X"
+  
+  // Actualizamos el atributo ARIA para que los lectores de pantalla sepan si el menú está abierto o cerrado
+  botonMenu.setAttribute("aria-expanded", abierto);
+});
+
+// Seleccionamos todos los enlaces dentro del menú
+const enlaces = document.querySelectorAll("#menu-principal a");
+
+// A cada enlace le añadimos un evento para que, al hacer clic, el menú se cierre automáticamente
+enlaces.forEach(function (enlace) {
+  enlace.addEventListener("click", function () {
+    listaMenu.classList.remove("abierto");
+    botonMenu.classList.remove("activo");
+    botonMenu.setAttribute("aria-expanded", "false");
+  });
+});

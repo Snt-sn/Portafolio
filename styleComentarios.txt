@@ -1,0 +1,1239 @@
+/* ============================================================
+   VARIABLES GLOBALES
+   Paleta de colores, tipografías, bordes y sombras reutilizables
+   en todo el documento. Cambiar aquí afecta a todo el sitio.
+   ============================================================ */
+:root {
+    --general: rgba(6, 102, 67, 0.253);         /* verde translúcido de fondo */
+    --secundario: rgba(255, 255, 255, 0.186);   /* blanco translúcido de tarjetas */
+    --usuario: rgba(223, 0, 97, 0.97);          /* rosa/magenta de acento */
+    --cur1: "Momo Signature", cursive;          /* fuente decorativa */
+    --textShadow1: 5px 2px 10px #ffffff;        /* sombra de texto estándar */
+    --osw1: "Oswald", sans-serif;               /* fuente de párrafos */
+    --borde2: 0.15rem groove #018e5a98;         /* borde verde con relieve */
+    --borde2Shadow: 0px 0px 15px #018e62;       /* resplandor verde */
+}
+
+
+/* ============================================================
+   BASE
+   Texto blanco global y fondo fijo con imagen de portada.
+   ============================================================ */
+html {
+    color: white;
+}
+
+body {
+    background-image: url(./imagenes/back.jpg);  /* imagen de fondo */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;               /* queda fija al hacer scroll */
+    display: flex;
+    align-items: center;                        /* centra contenido horizontal */
+    flex-direction: column;
+    margin: 2% 6% 2% 6%;
+}
+
+
+/* ============================================================
+   ENCABEZADO
+   Barra superior con borde, sombra y efecto de zoom al hover.
+   Contiene el título (h1) y el menú de navegación (ul).
+   ============================================================ */
+.encabezado {
+    border: var(--borde2);
+    border-radius: 1rem;
+    box-shadow: var(--borde2Shadow);
+    overflow: hidden;                           /* recorta lo que se salga */
+    margin: 0 8rem 2rem 8rem;
+    background-color: var(--general);
+    display: flex;
+    flex-direction: column;                     /* título arriba, menú abajo */
+    align-items: center;
+    width: 90%;
+    transition: 0.6s ease;                      /* suaviza el zoom */
+}
+
+/* Al pasar el mouse, todo el encabezado hace un leve zoom */
+.encabezado:hover {
+    transform: scale(1.05);
+}
+
+
+/* ------------------------------------------------------------
+   TÍTULO DEL ENCABEZADO
+   Texto centrado con sombra y animación de "latido" constante.
+   ------------------------------------------------------------ */
+.encabezado h1 {
+    text-align: center;
+    color: white;
+    text-shadow: var(--textShadow1);
+    font-family: var(--cur1);
+    animation: pulso 3s ease-in-out infinite alternate;  /* late siempre */
+    transition: 1s ease;
+}
+
+/* Hover sobre el título → añade brillo RGB además del latido */
+.encabezado h1:hover {
+    animation:
+        pulso 3s ease-in-out infinite alternate,
+        touchRgb 2s linear infinite alternate;
+}
+
+/* Hover sobre el título → el encabezado completo se ilumina con RGB */
+.encabezado:has(h1:hover) {
+    animation: lightRgb 2s linear infinite alternate;
+}
+
+
+/* ------------------------------------------------------------
+   ANIMACIONES DEL ENCABEZADO
+   - lightRgb: recorre los colores del arcoíris en el box-shadow.
+   - touchRgb: recorre el arcoíris en el text-shadow.
+   - pulso: hace "latir" el título (escala 1 → 1.1 → 0.9).
+   ------------------------------------------------------------ */
+@keyframes lightRgb {
+    0%   { box-shadow: 0px 0px 20px #F522D9; }
+    20%  { box-shadow: 0px 0px 20px #2295F5; }
+    40%  { box-shadow: 0px 0px 20px #58F522; }
+    60%  { box-shadow: 0px 0px 20px #F5A322; }
+    80%  { box-shadow: 0px 0px 20px #A04C95; }
+    100% { box-shadow: 0px 0px 20px #ffffff; }
+}
+
+@keyframes touchRgb {
+    0%   { text-shadow: 10px 2px 10px #F522D9; }
+    20%  { text-shadow: 10px 2px 10px #2295F5; }
+    40%  { text-shadow: 10px 2px 10px #58F522; }
+    60%  { text-shadow: 10px 2px 10px #F5A322; }
+    80%  { text-shadow: 10px 2px 10px #A04C95; }
+    100% { text-shadow: 10px 2px 10px #ffffff; }
+}
+
+@keyframes pulso {
+    0%   { transform: scale(1.0); }
+    50%  { transform: scale(1.1); }
+    100% { transform: scale(0.9); }
+}
+
+
+/* ------------------------------------------------------------
+   MENÚ DE NAVEGACIÓN
+   Fila de botones centrados, se reparten en 7 columnas.
+   ------------------------------------------------------------ */
+.encabezado ul {
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;                            /* si no caben, nueva línea */
+    list-style: none;
+    justify-content: center;
+    gap: 1rem;                                  /* separación entre botones */
+}
+
+.encabezado ul li {
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-family: var(--osw1);
+    border-radius: 1rem;
+    background-color: var(--secundario);
+    display: flex;
+    align-items: center;                        /* centra el texto vertical */
+    padding: 0.5rem;
+    width: 6rem;
+    height: 3rem;
+    flex: 1 0 calc((100% - 3rem) / 7 - 1px);    /* 7 columnas iguales */
+    justify-content: center;                    /* centra el texto horizontal */
+    text-align: center;
+    transition: 0.5s;
+}
+
+/* Hover sobre el título → ilumina también los botones del menú */
+.encabezado:has(h1:hover) ul li {
+    animation: lightRgb 2s linear infinite alternate;
+}
+
+/* Enlaces del menú: ocupan todo el botón para que el clic funcione en toda el área */
+.encabezado a {
+    text-shadow: var(--textShadow1);
+    color: white;
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px 0;
+    box-sizing: border-box;
+}
+
+/* Hover sobre el enlace → el botón padre se agranda y cambia de color */
+.encabezado ul li:has(a:hover) {
+    transform: scale(1.2, 1.1);
+    background-color: var(--usuario);
+}
+
+
+/* ============================================================
+   CONTENIDO PRINCIPAL
+   Contenedor general con borde y sombra, apila secciones en columna.
+   ============================================================ */
+main {
+    border: var(--borde2);
+    border-radius: 1rem;
+    box-shadow: var(--borde2Shadow);
+    background-color: var(--general);
+    font-family: var(--osw1);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+
+/* ============================================================
+   SECCIÓN PRESENTACIÓN
+   Foto + texto de presentación en layout horizontal.
+   ============================================================ */
+#presentacion {
+    margin: 2rem 10% 2rem 10%;
+    display: flex;
+    flex-direction: row;
+    background-color: var(--secundario);
+    border-radius: 1rem;
+    width: 80%;
+    align-items: center;
+}
+
+/* Texto de la presentación */
+.preInfo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    align-items: center;
+}
+
+.preInfo {
+    width: 100%;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin: 2rem 0 2rem 0;
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.preInfo div {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* ------------------------------------------------------------
+   TARJETA PRE-FOTO
+   Muestra un emoji grande y una barra diagonal detrás de una
+   foto. La foto se revela al hacer hover.
+   ------------------------------------------------------------ */
+.preFoto {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;                         /* ancla los pseudos */
+    width: 20rem;
+    height: auto;
+    padding: 0;
+    margin: 2rem;
+    border: var(--borde2);
+    border-radius: 1rem;
+    box-shadow: var(--borde2Shadow);
+}
+
+/* Foto: casi invisible al inicio, se revela al hover */
+.preFoto img {
+    object-fit: cover;
+    width: 15rem;
+    height: auto;
+    opacity: 0.01;
+    transition: 1s ease-in;
+    position: relative;
+    z-index: 0;
+}
+
+/* Emoji decorativo del oso polar (queda detrás de la foto) */
+.preFoto::before {
+    content: "🐻‍❄️";
+    position: absolute;
+    top: 85px;
+    color: #02af9e;
+    font-size: 3rem;
+    font-family: var(--cur1);
+    z-index: 7;
+    transition: 1s;
+}
+
+/* Barra negra diagonal decorativa detrás del emoji */
+.preFoto::after {
+    position: absolute;
+    content: "";
+    top: 85px;
+    width: 400px;
+    height: 80px;
+    background: #000000;
+    border: 2px;
+    border-radius: 1px;
+    box-shadow: var(--borde2Shadow);
+    opacity: 0.8;
+    transform: rotate(-45deg);                  /* diagonal \ */
+    z-index: 6;
+    transition: 1s;
+}
+
+/* Hover → la foto se vuelve visible */
+.preFoto:hover img {
+    opacity: 1;
+}
+
+/* Hover → el emoji y la barra se desplazan y dejan ver la foto */
+.preFoto:hover::before,
+.preFoto:hover::after {
+    transform: translate(90px, 100px) rotate(0deg);
+}
+
+
+/* ============================================================
+   SECCIÓN HABILIDADES
+   Tarjetas que se voltean al hover (rotación 3D del contenido)
+   y cuya imagen de fondo gira y se encoge.
+   ============================================================ */
+#habilidades {
+    width: 80%;
+    border-radius: 1rem;
+    background-color: var(--secundario);
+    display: flex;
+    flex-direction: column;
+    margin: 2rem 10% 2rem 10%;
+}
+
+#habilidades h2 {
+    display: flex;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Contenedor de las tarjetas en fila */
+.habTarjetas {
+    display: flex;
+    gap: 20px;
+    margin: 0 auto;
+    width: 90%;
+    flex-direction: row;
+    margin-bottom: 20px;
+}
+
+/* Cada tarjeta individual */
+.habTarjetas > div {
+    display: flex;
+    flex: 1;
+    height: 250px;
+    position: relative;
+    cursor: pointer;
+    align-items: center;
+}
+
+/* El título y la lista de la tarjeta se apilan en el mismo espacio
+   (position absolute) y se voltean como una moneda de dos caras */
+.habTarjetas h3,
+.habTarjetas ul {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 1rem;
+    background-color: var(--secundario);
+    border-radius: 1rem;
+    backface-visibility: hidden;                /* oculta el reverso */
+    transition: transform .6s ease;
+}
+
+/* Cara frontal: el título de la habilidad */
+.habTarjetas h3 {
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    text-align: center;
+    transform: rotateY(0deg);
+    transition: 1s linear;
+}
+
+/* Cara trasera: la lista de detalles, inicialmente girada 180° */
+.habTarjetas ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    font-size: 1rem;
+    transform: rotateY(180deg);
+    background-color: var(--usuario);
+    transition: 0.7s linear;
+}
+
+/* Hover: el título se gira (desaparece) y la lista aparece */
+.habTarjetas > div:hover h3 {
+    transform: rotateY(180deg);
+}
+
+.habTarjetas > div:hover ul {
+    transform: rotateY(0deg);
+}
+
+
+/* ------------------------------------------------------------
+   IMÁGENES DE CADA HABILIDAD (hab1, hab2, hab3)
+   Cada una usa ::before como imagen de fondo. Al hacer hover
+   en la tarjeta, la imagen gira y se encoge (efecto de salida).
+   ------------------------------------------------------------ */
+.hab1::before {
+    content: "";
+    width: 100%;
+    height: 250px;
+    background-image: url(./imagenes/habilidad1.jpg);
+    background-size: cover;
+    background-position: center;
+    border-radius: 1rem;
+    opacity: 0.4;
+    transition: 1s;
+}
+
+.hab1:hover::before {
+    transform: rotate(690deg) scale(0.1);       /* gira casi 2 vueltas y se encoge */
+}
+
+.hab2::before {
+    content: "";
+    width: 100%;
+    height: 250px;
+    background-image: url(./imagenes/habilidad2.png);
+    background-size: cover;
+    background-position: center;
+    border-radius: 1rem;
+    opacity: 0.4;
+    transition: 1s;
+}
+
+.hab2:hover::before {
+    transform: rotateX(690deg) scale(0, 0);     /* gira sobre el eje X y desaparece */
+}
+
+.hab3::before {
+    content: "";
+    width: 100%;
+    height: 250px;
+    background-image: url(./imagenes/habilidad3.jpg);
+    background-size: cover;
+    background-position: center;
+    border-radius: 1rem;
+    opacity: 0.4;
+    transition: 1s;
+}
+
+.hab3:hover::before {
+    transform: rotate(-690deg) scale(0.1);      /* gira en sentido contrario */
+}
+
+
+/* ============================================================
+   SECCIÓN PROYECTOS
+   Tarjetas con "marco de cuadro" decorativo (::before y ::after)
+   que se abren al hacer hover mostrando la imagen del proyecto.
+   ============================================================ */
+#proyectos {
+    padding-top: 1.5rem;
+    width: 80%;
+    margin: 2rem 10% 2rem 10%;
+    border-radius: 1rem;
+    background-color: var(--secundario);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+#proyectos h2 {
+    margin: 0 auto;
+}
+
+#proyectos .proys h3 {
+    text-align: center;
+}
+
+/* Contenedor de los dos proyectos en fila */
+.proys {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.proys article {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.proy1 img,
+.proy2 img {
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+    width: 80%;
+    padding: 1rem;
+}
+
+.proy1 p,
+.proy2 p {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Tarjeta base del proyecto */
+.proy1,
+.proy2 {
+    position: relative;
+    margin-top: 2rem;
+    padding-bottom: 1rem;
+    background-color: var(--general);
+    border: var(--borde2);
+    border-radius: 1rem;
+    box-shadow: var(--borde2Shadow);
+    transition: 0.6s ease;
+}
+
+/* Marco superior decorativo (el "asa" del cuadro) */
+.proy1::before,
+.proy2::before {
+    content: "";
+    position: absolute;
+    top: -1.6rem;
+    left: 50%;
+    width: 6rem;
+    height: 1.6rem;
+    box-sizing: border-box;
+    border: 0.35rem solid #d4af37;              /* dorado */
+    border-bottom: none;
+    border-radius: 1rem 1rem 0 0;
+    transform: translateX(-50%);
+    transition: 0.6s ease;
+}
+
+/* "Tapa" frontal del proyecto: cubre la tarjeta hasta el hover */
+.proy1::after,
+.proy2::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: var(--borde2);
+    border-radius: 1rem;
+    background:
+        radial-gradient(circle, #3b2f08 0.2rem, transparent 0.25rem) center 45% / 3rem 1.6rem no-repeat,
+        linear-gradient(#d4af37, #d4af37) center 45% / 3rem 1.6rem no-repeat,
+        #04382a;                                /* fondo verde oscuro con pomo dorado */
+    transform-origin: top;
+    transform: perspective(900px) rotateX(0deg);
+    backface-visibility: hidden;
+    transition: 1s ease;
+}
+
+/* Título por encima de la tapa */
+.proys article h3 {
+    position: relative;
+    z-index: 2;
+}
+
+/* Imagen empieza un poco abajo y más pequeña */
+.proy1 img,
+.proy2 img {
+    transform: translateY(1.5rem) scale(0.8);
+    transition: 1s ease 0.3s;
+}
+
+/* Hover: la tarjeta se eleva y brilla con RGB */
+.proy1:hover,
+.proy2:hover {
+    transform: translateY(-5px);
+    animation: lightRgb 2s linear infinite alternate;
+}
+
+/* Hover: el marco superior sube */
+.proy1:hover::before,
+.proy2:hover::before {
+    transform: translateX(-50%) translateY(-0.6rem);
+}
+
+/* Hover: la tapa frontal se abre como una puerta */
+.proy1:hover::after,
+.proy2:hover::after {
+    transform: perspective(900px) rotateX(-110deg);
+}
+
+/* Hover: la imagen sube a su posición final */
+.proy1:hover img,
+.proy2:hover img {
+    transform: translateY(0) scale(1);
+}
+
+
+/* ============================================================
+   SECCIÓN PRÁCTICAS
+   Tarjetas con icono gigante de fondo (</> y 🗄️), barra de
+   escaneo al hover y efecto de elevación.
+   ============================================================ */
+#practicas {
+    width: 80%;
+    border-radius: 1rem;
+    margin: 2rem 10% 2rem 10%;
+    background-color: var(--secundario);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    align-content: center;
+}
+
+#practicas h2 {
+    text-align: center;
+}
+
+/* Contenedor de las dos prácticas en fila */
+.practs {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+}
+
+/* Tarjeta base de cada práctica */
+.prac1,
+.prac2 {
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: var(--secundario);
+    height: auto;
+    text-align: center;
+    border: var(--borde2);
+    border-radius: 1rem;
+    box-shadow: var(--borde2Shadow);
+}
+
+.prac1 h4,
+.prac2 h4 {
+    font-size: 1.6rem;
+    margin: 1rem 0 0 0;
+}
+
+.prac1 h5,
+.prac2 h5 {
+    font-size: 1.3rem;
+    margin: 2rem 0 0 0;
+}
+
+.prac1 h6,
+.prac2 h6 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin: 0 0 2rem 0;
+}
+
+#practicas p {
+    text-align: center;
+}
+
+/* Preparar el contenedor para el icono de fondo */
+.prac1,
+.prac2 {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;                         /* aísla el z-index */
+    transition: 0.6s ease;
+}
+
+/* Icono gigante translúcido que vive detrás del contenido */
+.prac1::before,
+.prac2::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--osw1);
+    font-size: 7rem;
+    color: #58F522;
+    opacity: 0.3;
+    z-index: -1;
+    transition: 1s;
+}
+
+.prac1::before {
+    content: "</>";
+}
+
+.prac2::before {
+    content: "🗄️";
+}
+
+/* Barra de luz horizontal que se anima al hover */
+.prac1::after,
+.prac2::after {
+    content: "";
+    position: absolute;
+    top: -5%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #58F522;
+    box-shadow: 0px 0px 15px 5px #58F522;
+    opacity: 0;
+}
+
+/* Hover: la tarjeta se eleva y brilla */
+.prac1:hover,
+.prac2:hover {
+    transform: translateY(-8px) scale(1.03);
+    animation: lightRgb 2s linear infinite alternate;
+}
+
+/* Hover: el icono de fondo gira y crece */
+.prac1:hover::before,
+.prac2:hover::before {
+    transform: translate(-50%, -50%) rotate(15deg) scale(1.3);
+    opacity: 0.6;
+}
+
+/* Hover: la barra de luz se vuelve visible y empieza a escanear */
+.prac1:hover::after,
+.prac2:hover::after {
+    opacity: 0.8;
+    animation: escaneo 1.5s linear infinite;
+}
+
+.prac1 h6,
+.prac2 h6 {
+    transition: 0.5s;
+}
+
+/* Hover: el subtítulo se expande y se ilumina */
+.prac1:hover h6,
+.prac2:hover h6 {
+    letter-spacing: 0.1rem;
+    color: #58F522;
+}
+
+/* Hover en el h2 de la sección → brillo RGB */
+#practicas h2:hover {
+    animation: touchRgb 2s linear infinite alternate;
+}
+
+/* Animación de la barra de escaneo (sube de arriba a abajo) */
+@keyframes escaneo {
+    0%   { top: -5%; }
+    100% { top: 105%; }
+}
+
+
+/* ============================================================
+   SECCIÓN FORMULARIO (ladeboard)
+   Campos del formulario, checkbox de términos, idiomas,
+   botón con brillo deslizante y tabla de datos animada.
+   ============================================================ */
+#ladeboard {
+    padding-top: 2rem;
+    width: 80%;
+    border-radius: 1rem;
+    margin: 2rem 10% 2rem 10%;
+    display: flex;
+    background-color: var(--secundario);
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.infoIngre {
+    width: 80%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+}
+
+/* Cuadrícula de campos del formulario (2 columnas) */
+.Información {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.Información input,
+.Información select {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: var(--borde2);
+    box-shadow: var(--borde2Shadow);
+    box-sizing: border-box;
+}
+
+/* Casilla de términos y checkboxes de idiomas */
+.terminos {
+    margin: 20px 0 20px 0;
+    background-color: var(--secundario);
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    border-radius: 1rem;
+    padding: 5px;
+    border: var(--borde2);
+    box-shadow: var(--borde2Shadow);
+}
+
+.terminos label {
+    display: flex;
+    flex: 1;
+}
+
+.idiomas {
+    margin: 20px 0 20px 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    border-radius: 1rem;
+    padding: 5px;
+    background-color: var(--secundario);
+    border: var(--borde2);
+    box-shadow: var(--borde2Shadow);
+}
+
+.idiomas label {
+    display: flex;
+    flex: 1;
+}
+
+.infoIngre form > button {
+    height: 2rem;
+    margin: auto;
+    flex: 0 0 30%;
+}
+
+.infoIngre .boton {
+    text-align: center;
+}
+
+/* Botón con borde y sombra verde */
+.boton button {
+    border-radius: 1rem;
+    padding: 15px;
+    font-family: var(--general);
+    border: var(--borde2);
+    box-shadow: var(--borde2Shadow);
+    background-color: white;
+    transition: 0.5s linear;
+    position: relative;
+    overflow: hidden;                           /* contiene el brillo */
+}
+
+.boton button:hover {
+    background-color: grey;
+}
+
+/* Brillo deslizante del botón */
+.boton button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(2, 175, 158, 0.6), transparent);
+    transition: 0.8s;
+}
+
+.boton button:hover::after {
+    left: 150%;                                 /* el brillo cruza el botón */
+}
+
+
+/* ------------------------------------------------------------
+   TABLA DE DATOS (tablaInfo)
+   Filas que aparecen escalonadas y resaltan al hover.
+   ------------------------------------------------------------ */
+.tablaInfo {
+    border-collapse: collapse;
+    font-size: 1.1rem;
+    margin: 1.5rem auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tablaInfo th,
+.tablaInfo td {
+    border: 1px solid #ccc;
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+}
+
+.tablaInfo thead th {
+    background-color: #078f1096;
+    color: #fff;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Hover en el h2 del formulario → brillo RGB */
+#ladeboard h2:hover {
+    animation: touchRgb 2s linear infinite alternate;
+}
+
+/* Foco en los campos → escala y resplandor verde */
+.Información input,
+.Información select {
+    transition: 0.4s ease;
+}
+
+.Información input:focus,
+.Información select:focus {
+    outline: none;
+    transform: scale(1.05);
+    box-shadow: 0px 0px 20px #58F522;
+}
+
+/* Cada fila aparece con un pequeño slide y va escalonada en el tiempo */
+.tablaInfo tbody tr {
+    transition: 0.4s;
+    animation: aparecer 0.8s ease-out backwards;
+}
+
+.tablaInfo tbody tr:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.tablaInfo tbody tr:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Hover en una fila → fondo rosa y zoom leve */
+.tablaInfo tbody tr:hover {
+    background-color: var(--usuario);
+    transform: scale(1.03);
+}
+
+/* Iconos de medalla (🥇🥈🥉) que saltan en las 3 primeras filas */
+.tablaInfo tbody tr:nth-child(-n+3) td:first-child::before {
+    display: inline-block;
+    animation: saltito 1.5s ease-in-out infinite;
+}
+
+.tablaInfo tbody tr:nth-child(1) td:first-child::before {
+    content: "🥇 ";
+}
+
+.tablaInfo tbody tr:nth-child(2) td:first-child::before {
+    content: "🥈 ";
+}
+
+.tablaInfo tbody tr:nth-child(3) td:first-child::before {
+    content: "🥉 ";
+}
+
+/* Animación de aparición de filas (slide desde la izquierda) */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animación del saltito de las medallas */
+@keyframes saltito {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+
+/* ============================================================
+   ASIDE Y FOOTER
+   Misma estética que el resto (borde, sombra, fondo translúcido).
+   ============================================================ */
+aside,
+footer {
+    width: 80%;
+    border: var(--borde2);
+    border-radius: 1rem;
+    box-shadow: var(--borde2Shadow);
+    background-color: var(--general);
+    font-family: var(--osw1);
+}
+
+/* Lista de intereses (links externos) */
+#interes {
+    width: 100%;
+    margin: 2rem 10% 2rem 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#interes > ul {
+    display: flex;
+    flex-direction: row;
+    gap: 4rem;
+    list-style: none;
+    padding: 0;
+}
+
+#interes > ul > li > a,
+#contacto > p > a {
+    text-decoration: none;
+    text-shadow: 0px 0px 15px rgb(2, 36, 255);
+    color: #8872ff;
+}
+
+#contacto {
+    width: 100%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2rem 10% 2rem 10%;
+}
+
+
+/* ============================================================
+   BOTÓN HAMBURGUESA (oculto en escritorio)
+   Solo aparece en móvil vía media query.
+   ============================================================ */
+.menu-toggle {
+    display: none;
+}
+
+
+/* ============================================================
+   RESPONSIVE — MÓVIL (hasta 768px)
+   Ajusta tamaños, apila columnas y activa el menú hamburguesa.
+   ============================================================ */
+@media (max-width: 768px) {
+
+    /* Foto más pequeña */
+    .preFoto img {
+        width: 65%;
+        height: auto;
+        border-radius: 0.5rem;
+    }
+
+    .encabezado {
+        width: 80%;
+    }
+
+    .preFoto > h2 {
+        text-align: center;
+        font-size: 1.3rem;
+    }
+
+    /* Presentación en columna */
+    #presentacion {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .preInfo {
+        margin: 2rem 0 2rem 0;
+    }
+
+    /* Tarjetas de habilidades en columna */
+    .habTarjetas {
+        display: flex;
+        flex-direction: column;
+        height: 450px;
+    }
+
+    .habTarjetas h3 {
+        font-size: 1.3rem;
+    }
+
+    .habTarjetas ul {
+        font-size: 1rem;
+    }
+
+    /* Proyectos y prácticas en columna */
+    .proys {
+        flex-direction: column;
+    }
+
+    .proys article h3,
+    .proys article p {
+        padding: 0 2rem;
+    }
+
+    .practs {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .prac1,
+    .prac2 {
+        width: 80%;
+        height: auto;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Botón hamburguesa: aparece en móvil */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 3rem;
+        height: 3rem;
+        padding: 0.6rem;
+        margin-bottom: 1rem;
+        background-color: var(--secundario);
+        border: var(--borde2);
+        border-radius: 1rem;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .menu-toggle span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: white;
+        border-radius: 2px;
+        transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    /* Cuando el menú está activo, las 3 líneas se convierten en X */
+    .menu-toggle.activo span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.activo span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.activo span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Menú oculto por defecto en móvil, se abre como grid 2×N */
+    .encabezado ul {
+        display: none;
+        grid-template-columns: 1fr 1fr;
+        width: 90%;
+        gap: 8px 30px;
+        box-sizing: border-box;
+    }
+
+    .encabezado ul.abierto {
+        display: grid;
+    }
+
+    .encabezado ul li {
+        width: 100%;
+        height: auto;
+        font-size: 0.7rem;
+    }
+
+    /* Imágenes de habilidades a altura completa */
+    .hab1::before,
+    .hab2::before,
+    .hab3::before {
+        height: 100%;
+    }
+
+    /* Ajustes del emoji y la barra diagonal de la preFoto */
+    .preFoto::before {
+        top: 55px;
+    }
+
+    .preFoto::after {
+        width: 150%;
+        left: -35%;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET (769px a 1024px)
+   Ajustes intermedios: menú en 2 columnas, foto más grande.
+   ============================================================ */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* Menú en 2 columnas */
+    .encabezado ul li {
+        flex: 1 0 calc((100% - 1.6rem) / 2 - 1px);
+        width: auto;
+        box-sizing: border-box;
+        font-size: 1rem;
+    }
+
+    .encabezado ul li a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        height: 100%;
+    }
+
+    .encabezado ul li:has(a:hover) {
+        transform: scale(1.05);
+    }
+
+    /* Presentación en columna */
+    #presentacion {
+        flex-direction: column;
+    }
+
+    .preFoto {
+        width: 25rem;
+        height: auto;
+        margin: 2rem 0 0 0;
+        box-sizing: border-box;
+    }
+
+    .preFoto img {
+        width: 15rem;
+        max-width: 60%;
+    }
+
+    .preInfo {
+        width: 100%;
+        margin: 0 0 2rem 0;
+        box-sizing: border-box;
+    }
+
+    .habTarjetas h3 {
+        font-size: 1rem;
+    }
+
+    .habTarjetas .hab3 ul {
+        font-size: 0.9rem;
+    }
+
+    /* Ajusta la barra diagonal al nuevo ancho de la foto */
+    .preFoto::after {
+        width: 150%;
+        left: -35%;
+    }
+}

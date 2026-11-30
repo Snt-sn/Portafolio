@@ -1024,7 +1024,52 @@ footer {
 .menu-toggle {
     display: none;
 }
+/* ═══════════════════════════════════════════════════════════════
+   MEDIA QUERY PARA MÓVILES PEQUEÑOS (<= 490px)
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 490px) {
+    
+    /* 1. Reduce el tamaño de la caja de la foto a 16rem y la centra.
+          Al achicar la pantalla, 20rem era demasiado ancho y podía desbordar. */
+    .preFoto {
+        align-items: center;
+        width: 16rem;
+    }
 
+    /* 2. Centra el contenido dentro del contenedor del formulario.
+          Al estar en dirección columna, esto ayuda a que el form no quede pegado a la izquierda. */
+    .infoIngre {
+        align-content: center;
+    }
+
+    /* 3. Acomoda los Checkboxes de Términos:
+          - flex-wrap: wrap -> Si los textos son muy largos, los baja a la siguiente línea.
+          - justify-content: center -> Los centra horizontalmente.
+          - gap: 10px -> Da un pequeño espacio de separación entre cada opción. */
+    .terminos {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* 4. Acomoda los Radio Buttons de Idiomas:
+          Aplica exactamente la misma lógica que los términos. */
+    .idiomas {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* 5. Centra el contenido interno de cada Label:
+          - align-items: center -> Alinea el cuadrito (checkbox/radio) con el texto verticalmente.
+          - justify-content: center -> Asegura que el conjunto (cuadro + texto) esté en el medio de su caja. */
+    .terminos label,
+    .idiomas label {
+        display: flex;
+        align-items: center;  
+        justify-content: center;
+    }
+}
 
 /* ============================================================
    RESPONSIVE — MÓVIL (hasta 768px)
